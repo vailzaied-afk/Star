@@ -1,8 +1,12 @@
 package com.example.star.repository;
 
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.jdbc.DataSourceBuilder;
+import org.springframework.context.annotation.Bean;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import javax.sql.DataSource;
 import java.math.BigDecimal;
 import java.util.UUID;
 
@@ -14,6 +18,7 @@ public class RecommendationsRepository {
     public RecommendationsRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
+
 
     public BigDecimal sumByUserAndTypes(UUID userId, String productType, String txType) {
         String sql = """
@@ -54,4 +59,8 @@ public class RecommendationsRepository {
 
         return Boolean.TRUE.equals(result);
     }
+
+
+
+
 }
