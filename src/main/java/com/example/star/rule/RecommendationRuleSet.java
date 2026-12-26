@@ -6,6 +6,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface RecommendationRuleSet {
-    Optional<DTO> evaluate (UUID userId);
+    Optional<DTO> evaluate(UUID userId);
 
 }
