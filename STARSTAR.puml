@@ -1,0 +1,82 @@
+@startuml
+interface com.example.star.rule.RecommendationRuleSet {
+~ Optional<DTO> evaluate(UUID)
+}
+
+class com.example.star.rule.SimpleCredit {
+- {static} UUID SIMPLE_CREDIT_ID
+- {static} String NAME
+- {static} String TEXT
+- RecommendationsRepository repository
++ Optional<DTO> evaluate(UUID)
+}
+
+
+class com.example.star.service.RecommendationService {
+- List<RecommendationRuleSet> rules
++ ApiResult<DTO> getRecommendations(UUID)
+}
+
+
+class com.example.star.controller.RecommendationController {
+- RecommendationService recommendationService
++ ApiResult<DTO> getRecommendations(UUID)
+}
+
+
+class com.example.star.model.DTO {
+- UUID id
+- String name
+- String text
++ UUID getId()
++ String getName()
++ String getText()
++ boolean equals(Object)
++ int hashCode()
++ String toString()
+}
+
+
+class com.example.star.repository.RecommendationsRepository {
+- JdbcTemplate jdbcTemplate
++ BigDecimal sumByUserAndTypes(UUID,String,String)
++ boolean hasProductTransactions(UUID,String)
+}
+
+
+class com.example.star.rule.Invest500 {
+- {static} UUID INVEST_500_ID
+- {static} String NAME
+- {static} String TEXT
+- RecommendationsRepository repository
++ Optional<DTO> evaluate(UUID)
+}
+
+
+class com.example.star.StarApplication {
++ {static} void main(String[])
+}
+
+class com.example.star.model.ApiResult {
+- UUID userId
+- List<T> recommendations
++ List<T> recommendations()
++ UUID userId()
+}
+
+
+class com.example.star.rule.TopSaving {
+- {static} UUID TOP_SAVING
+- {static} String NAME
+- {static} String TEXT
+- RecommendationsRepository repository
++ Optional<DTO> evaluate(UUID)
+}
+
+
+
+
+com.example.star.rule.RecommendationRuleSet <|.. com.example.star.rule.SimpleCredit
+com.example.star.rule.RecommendationRuleSet <|.. com.example.star.rule.Invest500
+com.example.star.rule.RecommendationRuleSet <|.. com.example.star.rule.TopSaving
+@enduml
