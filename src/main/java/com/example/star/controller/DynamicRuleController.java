@@ -1,6 +1,8 @@
 package com.example.star.controller;
 import com.example.star.model.DynamicRuleDto;
 import com.example.star.model.DynamicRuleListResponse;
+import com.example.star.model.RuleStatsResponse;
+import com.example.star.repository.RecommendationsRepository;
 import com.example.star.service.DynamicRuleService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +17,7 @@ public class DynamicRuleController {
     public DynamicRuleController(DynamicRuleService service) {
         this.service = service;
     }
+
     @PostMapping
     public ResponseEntity<DynamicRuleDto> create(@RequestBody DynamicRuleDto rule) {
         DynamicRuleDto created = service.create(rule);
@@ -31,4 +34,10 @@ public class DynamicRuleController {
         service.deleteByProductId(id);
         return ResponseEntity.noContent().build();
     }
+    @GetMapping("/stats")
+    public RuleStatsResponse getStats() {
+        return service.getStats();
+    }
+
+
 }

@@ -2,9 +2,13 @@ package com.example.star.service;
 
 import com.example.star.entity.DynamicRule;
 import com.example.star.entity.RuleQuery;
+import com.example.star.entity.RuleStats;
 import com.example.star.model.DynamicRuleDto;
 import com.example.star.model.RuleQueryDto;
+import com.example.star.model.RuleStatDto;
+import com.example.star.model.RuleStatsResponse;
 import com.example.star.repository.DynamicRuleRepository;
+import com.example.star.repository.RuleStatsRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,9 +17,11 @@ import java.util.UUID;
 @Service
 public class DynamicRuleService {
     private final DynamicRuleRepository repository;
+    private final RuleStatsRepository ruleStatsRepository;
 
-    public DynamicRuleService(DynamicRuleRepository repository) {
+    public DynamicRuleService(DynamicRuleRepository repository, RuleStatsRepository ruleStatsRepository) {
         this.repository = repository;
+        this.ruleStatsRepository = ruleStatsRepository;
     }
 
     public DynamicRuleDto create(DynamicRuleDto rule) {
@@ -38,6 +44,11 @@ public class DynamicRuleService {
         }
 
         DynamicRule saved = repository.save(entity);
+        RuleStats stats = new RuleStats();
+        stats.setDynamicRule(saved);
+        stats.setCount(0L);
+        ruleStatsRepository.save(stats);
+
         return toDto(saved);
     }
     public List<DynamicRuleDto> getAll(){
@@ -67,4 +78,13 @@ public class DynamicRuleService {
         repository.deleteByProductId(productId);
 
     }
+
+    public RuleStatsResponse getStats() {
+        List<RuleStatDto> stats = ruleStatsRepository.findAll().stream()
+                .map(s -> new RuleStatDto(s.getRuleId(), s.getCount()))
+                .toList();
+        return new RuleStatsResponse(stats);
+    }
+
+
 }

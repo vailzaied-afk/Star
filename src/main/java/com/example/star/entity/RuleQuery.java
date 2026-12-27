@@ -13,6 +13,7 @@ public class RuleQuery {
     private String query;
     private boolean negate;
     @ElementCollection(fetch = FetchType.EAGER)
+    @OrderColumn(name = "arg_order")
     private List<String> arguments;
 
     @ManyToOne
