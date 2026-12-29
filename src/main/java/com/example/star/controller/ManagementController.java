@@ -9,6 +9,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+/**
+ * Служебный REST-контроллер для управления кешем и получения метаданных сборки сервиса.
+ */
 @RestController
 @RequestMapping("/management")
 public class ManagementController {
@@ -24,6 +27,13 @@ public class ManagementController {
         this.recommendationsRepository = recommendationsRepository;
     }
 
+    /**
+     * Возвращает название и версию сервиса из метаданных сборки pom.xml.
+     *
+     * @return информация о сервисе
+     */
+
+
     @GetMapping("/info")
     public ServiceInfoResponse getInfo() {
         if (buildProperties == null) {
@@ -34,6 +44,10 @@ public class ManagementController {
                 buildProperties.getVersion()
         );
     }
+
+    /**
+     * Принудительно очищает все закешированные результаты запросов по транзакциям.
+     */
 
     @PostMapping("/clear-caches")
     public void clearCaches() {

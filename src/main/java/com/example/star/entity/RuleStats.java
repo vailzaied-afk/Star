@@ -3,6 +3,7 @@ package com.example.star.entity;
 import jakarta.persistence.*;
 
 import java.util.UUID;
+
 @Entity
 public class RuleStats {
     @Id

@@ -115,6 +115,7 @@ public class RecommendationsRepository {
         return result != null ? result : 0;
 
     }
+
     public void clearCaches() {
         sumCache.invalidateAll();
         hasProductCache.invalidateAll();

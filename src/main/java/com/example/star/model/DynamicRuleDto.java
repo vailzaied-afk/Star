@@ -8,6 +8,6 @@ import java.util.UUID;
 public record DynamicRuleDto(UUID id,
                              @JsonProperty("product_name") String productName,
                              @JsonProperty("product_id") UUID productId,
-                             @JsonProperty("product_text")String productText,
-                            @JsonProperty("rule") List<RuleQueryDto> rule){
+                             @JsonProperty("product_text") String productText,
+                             @JsonProperty("rule") List<RuleQueryDto> rule) {
 }

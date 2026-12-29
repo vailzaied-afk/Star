@@ -17,6 +17,13 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+/**
+ * Сервис формирования персональных рекомендаций банковских продуктов.
+ * Объединяет результаты проверки статических правил и динамических правил из базы данных,
+ * а также фиксирует статистику срабатываний динамических правил.
+ */
+
+
 @Service
 public class RecommendationService {
     private final List<RecommendationRuleSet> rules;
@@ -37,14 +44,15 @@ public class RecommendationService {
     }
 
 
-    public ApiResult<DTO> getRecommendations(UUID userId){
-        List<DTO> recommendations =rules.stream()
+    public ApiResult<DTO> getRecommendations(UUID userId) {
+        List<DTO> recommendations = rules.stream()
                 .map(rule -> rule.evaluate(userId))
                 .flatMap(Optional::stream)
                 .collect(Collectors.toCollection(ArrayList::new));
-                recommendations.addAll(getDynamicRecommendations(userId));
-        return  new ApiResult<>(userId, recommendations);
+        recommendations.addAll(getDynamicRecommendations(userId));
+        return new ApiResult<>(userId, recommendations);
     }
+
     public List<DTO> getDynamicRecommendations(UUID userId) {
         List<DTO> recommendations = new ArrayList<>();
 
@@ -71,20 +79,21 @@ public class RecommendationService {
         return recommendations;
     }
 
-    private boolean compare(BigDecimal left, String operator, BigDecimal right){
+    private boolean compare(BigDecimal left, String operator, BigDecimal right) {
         int cmp = left.compareTo(right);
 
         return switch (operator) {
-                    case  "<" -> cmp < 0;
-                    case  ">" -> cmp > 0;
-                    case "=" -> cmp == 0;
-                    case ">=" -> cmp >= 0;
-                    case "<=" -> cmp <= 0;
-                    default -> throw new IllegalArgumentException("Unknown operator: " + operator);
+            case "<" -> cmp < 0;
+            case ">" -> cmp > 0;
+            case "=" -> cmp == 0;
+            case ">=" -> cmp >= 0;
+            case "<=" -> cmp <= 0;
+            default -> throw new IllegalArgumentException("Unknown operator: " + operator);
 
         };
 
     }
+
     private boolean evaluateQuery(UUID userId, RuleQuery ruleQuery) {
         List<String> args = ruleQuery.getArguments();
 

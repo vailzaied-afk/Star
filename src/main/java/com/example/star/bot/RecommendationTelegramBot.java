@@ -16,6 +16,11 @@ import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
+/**
+ * Компонент интеграции с Telegram Bot API.
+ * Обрабатывает команду приветствия и выдаёт персональные рекомендации пользователям по их логину.
+ */
+
 @Component
 public class RecommendationTelegramBot {
 
@@ -33,6 +38,9 @@ public class RecommendationTelegramBot {
         this.recommendationService = recommendationService;
     }
 
+    /**
+     * Инициализирует подключение к Telegram Bot API и регистрирует обработчик входящих сообщений.
+     */
     @PostConstruct
     public void init() {
         if (token == null || token.isBlank()) {
@@ -49,6 +57,9 @@ public class RecommendationTelegramBot {
         });
     }
 
+    /**
+     * Корректно завершает работу слушателя обновлений Telegram при остановке приложения.
+     */
     @PreDestroy
     public void shutdown() {
         if (bot != null) {
