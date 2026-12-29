@@ -10,6 +10,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
 
+/**
+ * REST-контроллер для выдачи персональных рекомендаций пользователям.
+ */
+
 @RestController
 @RequestMapping("/recommendation")
 public class RecommendationController {
@@ -19,6 +23,13 @@ public class RecommendationController {
     public RecommendationController(RecommendationService recommendationService) {
         this.recommendationService = recommendationService;
     }
+
+    /**
+     * Возвращает персональные рекомендации для пользователя по его UUID.
+     *
+     * @param userId идентификатор пользователя
+     * @return ответ со списком рекомендованных продуктов
+     */
 
     @GetMapping("/{user_id}")
     public ApiResult<DTO> getRecommendations(@PathVariable("user_id") UUID userId) {

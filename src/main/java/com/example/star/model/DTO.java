@@ -3,6 +3,10 @@ package com.example.star.model;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Модель рекомендованного банковского продукта.
+ */
+
 public class DTO {
     private UUID id;
     private String name;
